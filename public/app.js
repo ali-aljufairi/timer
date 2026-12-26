@@ -1,7 +1,6 @@
 'use strict';
 
 const ROOM_PATTERN = /^[a-f0-9]{32}$/;
-const ROOM_HINT = 'Paste the private code from a shared room link.';
 const $ = (id) => document.getElementById(id);
 const welcomePanel = $('welcome-panel');
 const timerPanel = $('timer-panel');
@@ -51,7 +50,7 @@ const openRoom = (requestedRoom) => {
   }
   roomInput.classList.remove('invalid');
   roomInput.removeAttribute('aria-invalid');
-  $('room-hint').textContent = ROOM_HINT;
+  $('room-hint').textContent = '';
   roomId = normalized;
   const url = new URL(window.location.href);
   url.searchParams.set('room', roomId);
@@ -71,7 +70,7 @@ roomInput.addEventListener('keydown', (event) => {
 roomInput.addEventListener('input', () => {
   roomInput.classList.remove('invalid');
   roomInput.removeAttribute('aria-invalid');
-  $('room-hint').textContent = ROOM_HINT;
+  $('room-hint').textContent = '';
 });
 
 startButton.addEventListener('click', () => {
